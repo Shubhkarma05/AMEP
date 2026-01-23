@@ -2,11 +2,11 @@ const router = require("express").Router();
 const controller = require("./class.controller");
 const { protect } = require("../../auth/auth.middleware");
 
-// Teacher only
+// ✅ Teacher can only READ classes
 router.get("/", protect(["teacher"]), controller.getMyClasses);
-router.post("/", protect(["teacher"]), controller.createClass);
 
 module.exports = router;
+
 
 
 

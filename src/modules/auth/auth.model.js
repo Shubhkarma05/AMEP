@@ -1,3 +1,4 @@
+//auth.model.js
 const mongoose = require("mongoose");
 
 const authUserSchema = new mongoose.Schema({

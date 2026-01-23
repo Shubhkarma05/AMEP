@@ -4,18 +4,8 @@ exports.getClassesByTeacher = async (teacherId) => {
   return await Class.find({ teacherId });
 };
 
-exports.getClassesByTeacherDashboard = async (teacherId) => {
-  const classes = await Class.find({ teacherId });
-
-  return classes.map(cls => ({
-    id: cls._id,
-    name: cls.name,
-    subject: cls.subject,
-    studentsCount: 0,
-    avgProgress: 0,
-    upcomingLectures: 0,
-    alerts: 0
-  }));
+exports.getClassesByTeacherDashboard = async (teacherAuthUserId) => {
+  return await Class.find({ teacher_id: teacherAuthUserId });
 };
 
 exports.createClass = async (data) => {
